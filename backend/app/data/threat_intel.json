@@ -1,0 +1,83 @@
+{
+ "_note": "BUNDLED SAMPLE FEED for offline demo/testing. Indicators use RFC 5737 documentation IP ranges, reserved .example/.test domains and the public EICAR test hash, so no real third party is labelled malicious. Set ABUSEIPDB_API_KEY for live IP reputation.",
+ "indicators": {
+  "203.0.113.45": {
+   "type": "ip",
+   "reputation": "malicious",
+   "tags": [
+    "ssh-bruteforce",
+    "botnet"
+   ],
+   "confidence": 95,
+   "note": "Sample feed: persistent SSH brute-force source"
+  },
+  "203.0.113.77": {
+   "type": "ip",
+   "reputation": "malicious",
+   "tags": [
+    "web-exploit",
+    "scanner"
+   ],
+   "confidence": 90,
+   "note": "Sample feed: opportunistic web exploitation / vuln scanning"
+  },
+  "203.0.113.99": {
+   "type": "ip",
+   "reputation": "malicious",
+   "tags": [
+    "c2",
+    "malware"
+   ],
+   "confidence": 98,
+   "note": "Sample feed: command-and-control server"
+  },
+  "198.51.100.23": {
+   "type": "ip",
+   "reputation": "suspicious",
+   "tags": [
+    "scanner",
+    "tor-exit"
+   ],
+   "confidence": 60,
+   "note": "Sample feed: mass scanner, Tor exit relay"
+  },
+  "198.51.100.200": {
+   "type": "ip",
+   "reputation": "clean",
+   "tags": [
+    "corporate-vpn"
+   ],
+   "confidence": 80,
+   "note": "Sample feed: known corporate VPN egress"
+  },
+  "evil-updates.example": {
+   "type": "domain",
+   "reputation": "malicious",
+   "tags": [
+    "c2",
+    "malware-delivery"
+   ],
+   "confidence": 95,
+   "note": "Sample feed: malware delivery domain"
+  },
+  "paypa1-secure.test": {
+   "type": "domain",
+   "reputation": "malicious",
+   "tags": [
+    "phishing"
+   ],
+   "confidence": 92,
+   "note": "Sample feed: credential phishing"
+  },
+  "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": {
+   "type": "hash",
+   "reputation": "malicious",
+   "tags": [
+    "eicar",
+    "test-file"
+   ],
+   "confidence": 100,
+   "note": "EICAR antivirus test file (harmless, used to test detections)"
+  }
+ }
+}

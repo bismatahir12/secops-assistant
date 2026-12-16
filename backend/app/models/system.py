@@ -24,6 +24,8 @@ class System(Base):
     owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     system_type: Mapped[str] = mapped_column(String(100), nullable=False, default="generic")
+    # sha256 of the webhook token; the plaintext is shown to the user exactly once.
+    webhook_token_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
