@@ -1,5 +1,15 @@
 # SecOps Assistant
 
+[![CI](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-async-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Groq%20(Llama%203.3)-F55036)
+![Tests](https://img.shields.io/badge/tests-41%20passing-brightgreen)
+![License](https://img.shields.io/badge/status-portfolio%20project-lightgrey)
+
 **Alert triage for teams that have no SOC.** Small IT teams get hundreds of security alerts a week and no analyst to read them. The real cost is not the attacks, it is the hours spent working out which alerts are noise. SecOps Assistant takes each alert, **investigates it like a junior analyst would**, and returns a verdict you can act on:
 
 > **Input:** an alert and its raw log lines (pushed by webhook or pasted).
@@ -8,6 +18,21 @@
 Example (included demo data): 14 failed SSH logins from one IP followed by a successful login becomes
 *"Account 'admin' logged in successfully from 203.0.113.45 after 14 failed attempts. Credentials may be compromised. Threat intel flags 203.0.113.45 as malicious (ssh-bruteforce, botnet)"* with verdict **true_positive / critical / 87%**, T1110 + T1078, and *immediate* actions: disable the account, revoke sessions, block the IP.
 Three mistyped passwords from an internal address followed by a success becomes **false_positive**, safe to close.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python 3.12, FastAPI (async), Uvicorn, Pydantic v2 |
+| Database | PostgreSQL 16, SQLAlchemy 2.0 (async) with asyncpg; SQLite for tests and local runs |
+| Auth | JWT (OAuth2 password flow), bcrypt, hashed webhook tokens |
+| AI agent | Groq API (Llama 3.3 70B) with tool calling, plus an offline rule-based analyst fallback |
+| Threat intel | Bundled sample feed, optional AbuseIPDB |
+| RAG | BM25 retrieval over document chunks, pypdf for PDF parsing |
+| Frontend | HTML, CSS and vanilla JavaScript (no build step) |
+| Testing | pytest, pytest-asyncio (41 offline tests) |
+| DevOps | Docker, Docker Compose, GitHub Actions CI, GitHub Codespaces |
+| Security | MITRE ATT&CK mapping, IOC extraction, prompt-injection defences |
 
 ## How it works
 
