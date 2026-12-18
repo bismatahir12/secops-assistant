@@ -129,6 +129,11 @@ backend/app/
 backend/tests/
 .github/workflows/ci.yml
 ```
+## Screenshots
+
+![Dashboard overview](docs/screenshots/overview.png)
+![Alert list with AI verdicts](docs/screenshots/alerts-list.png)
+![AI investigation of an alert](docs/screenshots/alert-detail.png)
 
 ## Honest scope and limitations
 
