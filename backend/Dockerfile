@@ -13,6 +13,11 @@ RUN pip install --no-cache-dir --default-timeout=100 --retries 10 -r requirement
 
 COPY . .
 
+# Run as an unprivileged user (a compromised app should not be root in the container)
+RUN useradd --create-home --uid 10001 app && chown -R app:app /app
+USER app
+
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# Production command: no --reload. docker-compose.yml overrides this for development.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

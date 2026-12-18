@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored) and edit.
+aws_region         = "ap-south-1"
+github_repo        = "bismatahir12/secops-assistant"
+budget_alert_email = "you@example.com"   # get an email before the bill surprises you
+monthly_budget_usd = 60
+
+# Optional
+# groq_api_key               = "gsk_..."
+# abuseipdb_api_key          = "..."
+# certificate_arn            = "arn:aws:acm:ap-south-1:123456789012:certificate/..."
+# create_github_oidc_provider = false   # if your AWS account already has the GitHub OIDC provider
