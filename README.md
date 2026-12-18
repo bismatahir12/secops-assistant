@@ -132,7 +132,7 @@ backend/tests/
 ## Screenshots
 
 ![Dashboard overview](docs/screenshots/overview.png)
-![Alert list with AI verdicts](docs/screenshots/alerts-list.png)
+![Alert list with AI verdicts](docs/screenshots/alert-list.png)
 ![AI investigation of an alert](docs/screenshots/alert-detail.png)
 
 ## Honest scope and limitations
