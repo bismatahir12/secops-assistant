@@ -1,6 +1,8 @@
 # SecOps Assistant
 
-[![CI](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml)
+![Top language](https://img.shields.io/github/languages/top/bismatahir12/secops-assistant)
+![Languages](https://img.shields.io/github/languages/count/bismatahir12/secops-assistant)
+![Code size](https://img.shields.io/github/languages/code-size/bismatahir12/secops-assistant)[![CI](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/bismatahir12/secops-assistant/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
